@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>DS Visualizer — Queue</title>
+
+  <!-- Libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <link rel="stylesheet" href="style.css" />
+  <script src="queue.js" defer></script>
+</head>
+
+<body>
+  <!-- Navigation -->
+ <nav class="navbar">
+  <ul class="nav-links">
+    <li><a href="about.html">About</a></li>
+  </ul>
+</nav>
+
+  <div class="secondary-nav">
+    <button class="ds-tab" onclick="window.location.href='index.html'">Stack</button>
+    <button class="ds-tab active" data-ds="queue">Queue</button>
+    <button class="ds-tab" onclick="window.location.href='tree.html'">Tree</button>
+    <button class="ds-tab" onclick="window.location.href='graph.html'">Graph</button>
+  </div>
+
+  <div class="main">
+    <!-- Visualizer -->
+    <div class="visualizer">
+      <div class="visualizer-header">
+        <h2 class="title">Queue Simulator</h2>
+        <div class="controls">
+          <button class="btn" id="enqueueBtn">Enqueue</button>
+          <button class="btn" id="dequeueBtn">Dequeue</button>
+          <button class="btn ghost" id="autoQueueBtn">Auto Sim</button>
+          <button class="btn outline" id="resetQueueBtn">Reset</button>
+        </div>
+      </div>
+
+      <div class="sim-area">
+        <div class="sim-canvas" id="queueCanvas">
+          <div id="queueContainer" class="queue-container"></div>
+        </div>
+
+        <!-- Logs Panel -->
+        <aside class="logs-panel">
+          <div class="logs-header">
+            <strong>Action Log</strong>
+            <button class="icon-btn" id="clearQueueLogs">✕</button>
+          </div>
+          <div id="queueLogList" class="log-list"></div>
+        </aside>
+      </div>
+    </div>
+
+    <!-- Explanation Section -->
+    <aside class="explanation">
+      <div class="explain-nav">
+        <button class="explain-tab active" data-section="queueExplain">Explanation</button>
+        <button class="explain-tab" data-section="queuePseudo">Pseudocode</button>
+        <button class="explain-tab" data-section="queueQuiz">Quiz</button>
+      </div>
+
+      <section id="queueExplain" class="explain-section active">
+        <h3>What is a Queue?</h3>
+        <p>A queue follows <strong>FIFO</strong> — First In, First Out.</p>
+        <ul>
+          <li><strong>Enqueue:</strong> Add to rear</li>
+          <li><strong>Dequeue:</strong> Remove from front</li>
+          <li><strong>Used in:</strong> Printing, scheduling, BFS</li>
+        </ul>
+      </section>
+
+      <section id="queuePseudo" class="explain-section">
+        <h3>Pseudocode</h3>
+        <pre class="code-block">
+function ENQUEUE(x):
+  rear = rear + 1
+  queue[rear] = x
+
+function DEQUEUE():
+  if rear < front:
+    error "Underflow"
+  value = queue[front]
+  front = front + 1
+  return value
+        </pre>
+      </section>
+
+      <section id="queueQuiz" class="explain-section">
+        <h3>Quick Quiz — Queue</h3>
+        <div id="queueQuizArea" class="quiz-area"></div>
+        <div class="quiz-footer">
+          <div class="timer" id="queueQuizTimer">Time: 00</div>
+          <button class="btn" id="queueStartQuiz">Start Quiz</button>
+        </div>
+        <div id="queueQuizResult" class="quiz-result" hidden>
+          <canvas id="queueResultChart" width="180" height="180"></canvas>
+          <div id="queueResultText"></div>
+          <button class="btn outline" id="queueRetryQuiz">Retry</button>
+        </div>
+      </section>
+    </aside>
+  </div>
+</body>
+</html>

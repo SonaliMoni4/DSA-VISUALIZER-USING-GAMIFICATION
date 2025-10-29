@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DS Visualizer — Graph</title>
+
+  <!-- Anime.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <link rel="stylesheet" href="style.css" />
+  <script src="graph.js" defer></script>
+</head>
+<body>
+  <!-- PRIMARY NAV -->
+   <nav class="navbar">
+  <ul class="nav-links">
+    <li><a href="about.html">About</a></li>
+  </ul>
+</nav>
+
+
+  <!-- SECONDARY NAV -->
+  <div class="secondary-nav">
+    <button class="ds-tab" onclick="window.location.href='index.html'">Stack</button>
+    <button class="ds-tab" onclick="window.location.href='queue.html'">Queue</button>
+    <button class="ds-tab" onclick="window.location.href='tree.html'">Tree</button>
+    <button class="ds-tab active" data-ds="graph">Graph</button>
+  </div>
+
+  <div class="main">
+    <!-- LEFT: Graph Visualizer -->
+    <div class="visualizer">
+      <div class="visualizer-header">
+        <h2 class="title">Graph Simulator</h2>
+        <div class="controls">
+          <button class="btn" id="addNodeBtn">Add Node</button>
+          <button class="btn" id="addEdgeBtn">Add Edge</button>
+          <button class="btn ghost" id="autoGraphBtn">Auto Sim</button>
+          <button class="btn outline" id="resetGraphBtn">Reset</button>
+        </div>
+      </div>
+
+      <div class="sim-area">
+        <div class="sim-canvas graph-canvas">
+          <svg id="graphSVG" width="100%" height="400"></svg>
+        </div>
+
+        <aside class="logs-panel">
+          <div class="logs-header">
+            <strong>Action Log</strong>
+            <button class="icon-btn" id="clearGraphLogs">✕</button>
+          </div>
+          <div id="graphLogList" class="log-list"></div>
+        </aside>
+      </div>
+    </div>
+
+    <!-- RIGHT: Explanation + Quiz -->
+    <aside class="explanation">
+      <div class="explain-nav">
+        <button class="explain-tab active" data-section="graphExplain">Explanation</button>
+        <button class="explain-tab" data-section="graphPseudo">Pseudocode</button>
+        <button class="explain-tab" data-section="graphQuizSection">Quick Quiz</button>
+      </div>
+
+      <!-- Explanation -->
+      <section id="graphExplain" class="explain-section active">
+        <h3>What is a Graph?</h3>
+        <p>A <strong>graph</strong> consists of <em>nodes (vertices)</em> and <em>edges</em> connecting them. Can be directed/undirected.</p>
+        <ul>
+          <li><strong>Node:</strong> Represents an entity</li>
+          <li><strong>Edge:</strong> Represents a connection</li>
+          <li><strong>Applications:</strong> Social networks, maps, routing</li>
+        </ul>
+      </section>
+
+      <!-- Pseudocode -->
+      <section id="graphPseudo" class="explain-section">
+        <h3>Pseudocode</h3>
+        <pre class="code-block">
+function ADD_NODE():
+  create new node with unique id
+  add to nodes list
+
+function ADD_EDGE(u, v):
+  if u != v and edge(u,v) doesn't exist:
+    create edge between u and v
+        </pre>
+      </section>
+
+      <!-- Quiz -->
+      <section id="graphQuizSection" class="explain-section">
+        <h3>Quick Quiz — Graph</h3>
+        <div id="graphQuizArea" class="quiz-area"></div>
+        <div class="quiz-footer">
+          <div class="timer" id="graphQuizTimer">Time: 0s</div>
+          <button class="btn" id="graphStartQuiz">Start Quiz</button>
+        </div>
+        <div id="graphQuizResult" class="quiz-result" hidden>
+          <canvas id="graphResultChart" width="180" height="180"></canvas>
+          <div id="graphResultText" class="result-text"></div>
+          <div id="graphExplainWrong" class="explain-wrong"></div>
+          <button class="btn outline" id="graphRetryQuiz">Retry</button>
+        </div>
+      </section>
+    </aside>
+  </div>
+</body>
+</html>

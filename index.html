@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DS Visualizer — Stack</title>
+
+  <!-- Anime.js for animations -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+  <!-- Chart.js for quiz results -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <link rel="stylesheet" href="style.css" />
+  <script src="stack.js" defer></script>
+</head>
+<body>
+  <!-- PRIMARY NAV -->
+ <nav class="navbar">
+  <ul class="nav-links">
+    <li><a href="about.html">About</a></li>
+  </ul>
+</nav>
+
+
+  <!-- SECONDARY NAV -->
+  <div class="secondary-nav">
+    <button class="ds-tab active" data-ds="stack">Stack</button>
+    <button class="ds-tab" onclick="window.location.href='queue.html'">Queue</button>
+    <button class="ds-tab" onclick="window.location.href='tree.html'">Tree</button>
+    <button class="ds-tab" onclick="window.location.href='graph.html'">Graph</button>
+  </div>
+
+  <div class="main">
+    <!-- LEFT SIDE -->
+    <div class="visualizer">
+      <div class="visualizer-header">
+        <h2 class="title">Stack Simulator</h2>
+        <div class="controls">
+          <button class="btn" id="pushBtn">Push</button>
+          <button class="btn" id="popBtn">Pop</button>
+          <button class="btn ghost" id="autoBtn">Auto Sim</button>
+          <button class="btn outline" id="resetBtn">Reset</button>
+        </div>
+      </div>
+
+      <div class="sim-area">
+        <div class="sim-canvas" id="simCanvas">
+          <div id="stackContainer" class="stack-container"></div>
+        </div>
+        <aside class="logs-panel">
+          <div class="logs-header">
+            <strong>Action Log</strong>
+            <button class="icon-btn" id="clearLogs">✕</button>
+          </div>
+          <div id="logList" class="log-list"></div>
+        </aside>
+      </div>
+    </div>
+
+    <!-- RIGHT SIDE -->
+    <aside class="explanation">
+      <div class="explain-nav">
+        <button class="explain-tab active" data-section="explain">Explanation</button>
+        <button class="explain-tab" data-section="pseudo">Pseudocode</button>
+        <button class="explain-tab" data-section="quiz">Quiz</button>
+      </div>
+
+      <!-- Explanation -->
+      <section id="explain" class="explain-section active">
+        <h3>What is a Stack?</h3>
+        <p>A stack follows <strong>LIFO</strong> — Last In, First Out.</p>
+        <ul>
+          <li><strong>Push:</strong> Add element at top</li>
+          <li><strong>Pop:</strong> Remove top element</li>
+          <li><strong>Peek:</strong> See top without removing</li>
+          <li><strong>Used in:</strong> Undo history, recursion, parsing</li>
+        </ul>
+      </section>
+
+      <!-- Pseudocode -->
+      <section id="pseudo" class="explain-section">
+        <h3>Pseudocode</h3>
+        <pre class="code-block">
+function PUSH(x):
+  top = top + 1
+  stack[top] = x
+
+function POP():
+  if top == -1:
+    error "Underflow"
+  value = stack[top]
+  top = top - 1
+  return value
+        </pre>
+      </section>
+
+      <!-- Quiz -->
+      <section id="quiz" class="explain-section">
+        <h3>Quick Quiz — Stack</h3>
+        <div id="QuizArea" class="quiz-area"></div>
+        <div class="quiz-footer">
+          <button class="btn" id="StartQuiz">Start Quiz</button>
+        </div>
+        <div id="QuizResult" class="quiz-result" hidden>
+          <canvas id="ResultChart" width="180" height="180"></canvas>
+          <div id="ResultText"></div>
+          <div id="ExplainWrong"></div>
+          <button class="btn outline" id="RetryQuiz">Retry</button>
+        </div>
+      </section>
+    </aside>
+  </div>
+</body>
+</html>
